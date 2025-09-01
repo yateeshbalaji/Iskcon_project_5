@@ -1,0 +1,358 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISKCON Chowpatty (Virar Satsang Centre) - International Society for Krishna Consciousness</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/landing.css' %}">
+</head>
+<body>
+    <!-- Top Announcement Bar -->
+    <div class="announcement-bar">
+        <marquee behavior="scroll" direction="left">
+            Hare Krishna Hare Krishna Krishna Krishna Hare Hare Hare Ram Hare Ram Ram Ram Hare Hare
+        </marquee>
+    </div>
+
+    <!-- Header with Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="{% static 'images/logo2.png' %}" alt="ISKCON Logo">
+                <div class="logo-text">
+                    <h1>ISKCON Chowpatty (Virar Satsang Centre)</h1>
+                    <p>International Society for Krishna Consciousness</p>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#events">Events</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="{% url 'login' %}" class="login-btn">Login</a></li>
+                    <li><a href="#donate" class="donate-btn">Donate</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h2>Welcome to ISKCON Chowpatty (Virar Satsang Centre)</h2>
+                <p>Experience the divine love of Lord Krishna through devotional services, kirtans, and spiritual wisdom</p>
+                <div class="hero-buttons">
+                    <a href="#events" class="btn-primary">Upcoming Events</a>
+                    <a href="#donate" class="btn-secondary">Support Temple</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="quick-links">
+        <div class="container">
+            <div class="quick-link-item">
+                <i class="fas fa-calendar-alt"></i>
+                <h3>Daily Schedule</h3>
+                <a href="#schedule">View Timings</a>
+            </div>
+            <div class="quick-link-item">
+                <i class="fas fa-donate"></i>
+                <h3>Donate Online</h3>
+                <a href="#donate">Support ISKCON</a>
+            </div>
+            <div class="quick-link-item">
+                <i class="fas fa-image"></i>
+                <h3>Darshans</h3>
+                <a href="#gallery">View</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>About</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>ISKCON Chowpatty (Virar Satsang Centre) is a branch of the International Society for Krishna Consciousness (ISKCON) founded by His Divine Grace A.C. Bhaktivedanta Swami Prabhupada in 1966. Our temple in Virar serves as a spiritual oasis for devotees and visitors seeking peace, wisdom, and divine connection.</p>
+                    <p>We conduct regular devotional programs, distribute spiritual literature, and provide vegetarian prasadam to all visitors. Our mission is to propagate Krishna consciousness as explained in the Bhagavad-gita and Srimad Bhagavatam.</p>
+                    <a href="#about-more" class="btn-primary">Learn More</a>
+                </div>
+                <div class="about-image">
+                    <img src='/static/images/madangopal.jpg' alt="ISKCON Temple">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daily Schedule -->
+    <section id="schedule" class="schedule-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Weekly Satsang Schedule</h2>
+                <p>Join us for Devotional Service</p>
+            </div>
+            <div class="schedule-table">
+                <div class="schedule-row">
+                    <div class="schedule-time">7:00 PM</div>
+                    <div class="schedule-event">Katha</div>
+                </div>
+                <div class="schedule-row">
+                    <div class="schedule-time">8:00 PM</div>
+                    <div class="schedule-event">Kirtan</div>
+                </div>
+                <div class="schedule-row">
+                    <div class="schedule-time">9:00 PM</div>
+                    <div class="schedule-event">Prasadam for All</div>
+                </div>
+            </div>
+            <div class="special-note">
+                <p><strong>Note:</strong>  Every Sunday 7-9pm</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+<section id="events" class="events-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Upcoming Events</h2>
+            <p>Join our spiritual gatherings</p>
+        </div>
+        <div class="events-grid">
+            {% for event in events %}
+            <div class="event-card">
+                <div class="event-date">
+                    <span class="date-day">{{ event.date }}</span>
+                    <span class="date-month">{{ event.month }}</span>
+                </div>
+                <div class="event-details">
+                    <h3>{{ event.title }}</h3>
+                    <p>{{ event.description }}</p>
+                    {% if event.link %}
+                        <a href="{{ event.link }}" class="btn-secondary">Details</a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="view-all-events">
+            <a href="#all-events" class="btn-primary">View All Events</a>
+        </div>
+    </div>
+</section>
+
+
+    <!-- Gallery Section -->
+<section id="gallery" class="gallery-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Temple Gallery</h2>
+            <p>Moments of devotion, organized in albums</p>
+        </div>
+        <div class="gallery-grid">
+            {% for album in albums %}
+            <div class="gallery-item">
+                <a href="{% url 'album_detail' album.id %}">
+                    {% if album.cover_image %}
+                        <img src="{{ album.cover_image.url }}" alt="{{ album.title }}">
+                    {% else %}
+                        <img src="{% static 'images/default_album_cover.png' %}" alt="Default cover">
+                    {% endif %}
+                    <div class="gallery-overlay">
+                        <h4 style="color: white; text-align: center;">{{ album.title }}</h4>
+                    </div>
+                </a>
+            </div>
+            {% empty %}
+                <p>No photo albums have been created yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+    <!-- Donation Section -->
+    <section id="donate" class="donation-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Support ISKCON Virar</h2>
+                <p>Your donations help maintain the temple and spread Krishna consciousness</p>
+            </div>
+            <div class="donation-options">
+                <div class="donation-card">
+                    <i class="fas fa-rupee-sign"></i>
+                    <h3>One-Time Donation</h3>
+                    <p>Support specific centre projects or general maintenance</p>
+                    <a href="upi://pay?pa=madhavcharandas.rns-5@okaxis&pn=MadhavCharan%20Das&aid=uGICAgIDp8priMA" class="btn-primary">
+  Donate Now
+</a>
+
+                </div>
+                <div class="donation-card">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3>Monthly Contribution</h3>
+                    <p>Become a regular supporter with automated monthly donations</p>
+                    <a href="upi://pay?pa=madhavcharandas.rns-5@okaxis&pn=MadhavCharan%20Das&aid=uGICAgIDp8priMA" class="btn-primary">
+  Donate Now
+</a>
+
+                </div>
+                <div class="donation-card">
+                    <i class="fas fa-hands-helping"></i>
+                    <h3>Volunteer</h3>
+                    <p>Offer your time and skills in service to Lord Krishna</p>
+                    <a href="#map-section" class="btn-primary">Join Service</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Contact Us</h2>
+                <p>Visit us or get in touch</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Address</h3>
+                        <p>Hindu Samaj Hall, below Public Library<br>Near Abhyuday Bank, Virar Station (East)<br>Maharashtra 401303</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <h3>Contact</h3>
+<p>
+  <a href="tel:+918087967110">Madhav Charan Das</a><br>
+  <a href="tel:+919309364424">Madhavi Lila Devi Dasi</a>
+</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Email</h3>
+                        <a href="mailto:mahyavanshidhruv@gmail.com?subject=Hare%20Krishna!&body=I%20would%20like%20to%20get%20in%20touch.">Mail us</a>
+
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <h3>Satsang Hours</h3>
+                        <p>7:00 PM - 9:00 PM</p>
+                    </div>
+                </div>
+                <!-- <div class="contact-form">
+                    <h3>Send us a message</h3>
+                    <form>
+                        <div class="form-group">
+                            <input type="text" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="Your Phone">
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Your Message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Send Message</button>
+                    </form>
+                </div> -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section id ="map-section" class="map-section">
+<iframe 
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d625.3952613105031!2d72.8142557656443!3d19.45599700767054!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7a95c5840c021%3A0x8802d230e569bb11!2sHindu%20Samaj%20Temple!5e0!3m2!1sen!2sin!4v1754498876577!5m2!1sen!2sin" 
+  width="100%" 
+  height="450" 
+  style="border:0;" 
+  allowfullscreen="" 
+  loading="lazy" 
+  referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <!-- <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <img src="{% static 'images/logo2.png' %}" alt="ISKCON Logo">
+                        <h3>ISKCON Virar</h3>
+                    </div>
+                    <p>International Society for Krishna Consciousness<br>Founder-Acharya: His Divine Grace A.C. Bhaktivedanta Swami Prabhupada</p>
+                    <div class="social-links">
+                        <a href="#facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#youtube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About ISKCON</a></li>
+                        <li><a href="#events">Events</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#donate">Donate</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#gita">Bhagavad Gita</a></li>
+                        <li><a href="#books">Books</a></li>
+                        <li><a href="#lectures">Lectures</a></li>
+                        <li><a href="#kirtan">Kirtan</a></li>
+                        <li><a href="#recipes">Prasadam Recipes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for updates on events and activities</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your Email" required>
+                        <button type="submit" class="btn-primary">Subscribe</button>
+                    </form>
+                </div>
+            </div> -->
+            <div class="footer-bottom">
+                <p>&copy; 2025 ISKCON Virar. All Rights Reserved.</p>
+                <div class="footer-links">
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.nav-menu').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
